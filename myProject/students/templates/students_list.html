@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  Students
+{% endblock %}
+
+{% block content %}
+<div class="container">
+        <h3 class="text-center my-3">Students</h3>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">DOB</th>
+        </tr>
+      </thead>
+      <tbody>
+            {% for std in students %}
+        <tr>
+          <th scope="row">{{std.id}}</th>
+          <td>{{std.name}}</td>
+          <td>{{std.email}}</td>
+          <td>{{std.DOA}}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
