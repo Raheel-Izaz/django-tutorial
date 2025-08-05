@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <h3 class="text-center">Register Here</h1>
+
+    <form class="contact__form" method="post" action="/users/register/">
+        {% csrf_token %}
+        {{form}}
+        <button class="site-btn mb-2">Submit</button>
+    </form>
+</div>
+{% endblock  %}
+
+<!-- 
+<input type="hidden" name="csrfmiddlewaretoken" value="A_SECURE_RANDOM_TOKEN">
+-->
+

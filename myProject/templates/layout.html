@@ -38,7 +38,7 @@
     <div class="offcanvas-menu-wrapper">
       <div class="offcanvas__option">
         <div class="offcanvas__links">
-          <a href="#">Sign in</a>
+          <a href="/users/register">Sign in</a>
           <a href="#">FAQs</a>
         </div>
         <div class="offcanvas__top__hover">
@@ -76,7 +76,7 @@
             <div class="col-lg-6 col-md-5">
               <div class="header__top__right">
                 <div class="header__top__links">
-                  <a href="#">Sign in</a>
+                  <a href="/users/register">Sign in</a>
                   <a href="#">FAQs</a>
                 </div>
                 <div class="header__top__hover">
@@ -106,8 +106,9 @@
                   <a href="/">Home</a>
                 </li>
                 <li>
-                  <a href="/shop">Shop</a>
+                  <a href="{% url 'users:login' %}">Login</a>
                 </li>
+
                 {% comment %} <li>
                   <a href="#">Pages</a>
                   <ul class="dropdown">
@@ -128,16 +129,19 @@
                     </li>
                   </ul>
                 </li> {% endcomment %}
+
                 <li>
-                  <a href="./blog.html">Blog</a>
-                </li>
-                     <li>
                   <a href="/students">Students</a>
+                </li>
+                <li>
+                  <form action="{% url 'users:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Logout</button>
+                  </form>
                 </li>
                 {% comment %} <li>
                   <a href="./contact.html">Contacts</a>
                 </li> {% endcomment %}
-           
               </ul>
             </nav>
           </div>

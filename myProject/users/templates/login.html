@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <h3 class="text-center">Login Here</h1>
+        <form method="post" action="">
+            {% csrf_token %}
+            {{form}}
+            <button class="btn btn-success" type="submit">Login</button>
+        </form>
+</div>
+{% endblock  %}
